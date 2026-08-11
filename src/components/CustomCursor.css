@@ -1,0 +1,71 @@
+/* Custom Cursor — desktop only */
+@media (max-width: 768px) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0; left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  will-change: transform;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  transition: opacity 200ms ease, width 200ms ease, height 200ms ease;
+}
+
+.cursor-dot--view {
+  opacity: 0;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(20, 19, 16, 0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  margin-left: -15px;
+  margin-top: -15px;
+  transition: width 300ms var(--ease-out), height 300ms var(--ease-out),
+              margin 300ms var(--ease-out), background 300ms ease,
+              border-color 300ms ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cursor-ring--hover {
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-color: var(--gold);
+}
+
+.cursor-ring--view {
+  width: 64px;
+  height: 64px;
+  margin-left: -32px;
+  margin-top: -32px;
+  background: rgba(20, 19, 16, 0.92);
+  border-color: transparent;
+}
+
+.cursor-label {
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  color: var(--bone);
+  text-transform: uppercase;
+  user-select: none;
+  white-space: nowrap;
+}

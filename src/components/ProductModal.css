@@ -1,0 +1,222 @@
+/* =============================================
+   AURELINE — Editorial Product Detail Modal Overlay
+   ============================================= */
+
+.product-modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: #F7F3EC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.product-modal__dialog {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 4rem clamp(2rem, 6vw, 6rem);
+  display: flex;
+  align-items: center;
+}
+
+/* Fixed Close Control - stays pinned on screen top-right */
+.product-modal__close {
+  position: fixed;
+  top: 1.8rem;
+  right: clamp(1.5rem, 5vw, 4.5rem);
+  z-index: 220;
+  background-color: #F7F3EC;
+  border: 1px solid rgba(20, 19, 16, 0.12);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #141310;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  transition: opacity 300ms ease, background-color 300ms ease, color 300ms ease;
+}
+
+.product-modal__close:hover {
+  background-color: #141310;
+  color: #F7F3EC;
+}
+
+/* Modal Grid */
+.product-modal__container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+  width: 100%;
+}
+
+/* Image Column */
+.product-modal__image-column {
+  width: 100%;
+}
+
+.product-modal__image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #EDE9E1;
+  overflow: hidden;
+}
+
+.product-modal__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Information Column */
+.product-modal__info-column {
+  display: flex;
+  flex-direction: column;
+  color: #141310;
+}
+
+.product-modal__number {
+  color: #B8935F;
+  margin-bottom: 0.75rem;
+}
+
+.product-modal__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #141310;
+  margin-bottom: 0.75rem;
+}
+
+.product-modal__meta {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #7A7166;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.product-modal__dot {
+  color: #B8935F;
+}
+
+.product-modal__notes-block {
+  margin-bottom: 1.25rem;
+}
+
+.product-modal__notes {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #141310;
+  margin-top: 0.4rem;
+}
+
+.product-modal__description-block {
+  margin-bottom: 2rem;
+}
+
+.product-modal__description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #4A443C;
+  max-width: 480px;
+}
+
+.product-modal__price-block {
+  margin-bottom: 2.2rem;
+}
+
+.product-modal__price {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #141310;
+}
+
+/* Visual-only action button */
+.product-modal__action-btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #141310;
+  background-color: transparent;
+  border: 1px solid #141310;
+  padding: 1.1rem 2.8rem;
+  cursor: pointer;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.product-modal__action-btn:hover {
+  background-color: #141310;
+  color: #F7F3EC;
+}
+
+/* Mobile & Tablet Responsiveness */
+@media (max-width: 850px) {
+  .product-modal__dialog {
+    padding: 4.5rem 1.5rem 4rem;
+    align-items: flex-start;
+  }
+
+  .product-modal__container {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .product-modal__image-wrap {
+    aspect-ratio: 4 / 5;
+    max-height: 480px;
+  }
+
+  .product-modal__title {
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+  }
+
+  .product-modal__description {
+    font-size: 0.9rem;
+  }
+
+  .product-modal__action-block {
+    margin-bottom: 2.5rem;
+  }
+
+  .product-modal__action-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-modal__overlay,
+  .product-modal__image,
+  .pm-reveal {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

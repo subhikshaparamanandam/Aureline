@@ -1,0 +1,124 @@
+.ingredient {
+  padding: var(--space-2xl) 0;
+  background: var(--bone);
+  overflow: hidden;
+}
+
+.ingredient__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+/* Image */
+.ingredient__image-col {
+  position: relative;
+}
+
+.ingredient__image-wrap {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.ingredient__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+/* Text */
+.ingredient__text-col {
+  padding: 2rem 0;
+}
+
+.ingredient__eyebrow {
+  display: block;
+  opacity: 0;
+}
+
+.ingredient__rule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.2rem 0 1.8rem;
+  transform-origin: left center;
+  opacity: 0;
+}
+
+.ingredient__title {
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin-bottom: 2.5rem;
+  color: var(--text-light);
+  opacity: 0;
+}
+
+.ingredient__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ingredient__line {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--text-muted);
+  opacity: 0;
+}
+
+.ingredient__meta {
+  display: flex;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+  opacity: 0;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .ingredient__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .ingredient__image-wrap {
+    aspect-ratio: 16 / 9;
+    max-height: 500px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .ingredient {
+    padding: var(--space-xl) 0;
+  }
+
+  .ingredient__image-wrap {
+    aspect-ratio: 4 / 3;
+  }
+
+  .ingredient__meta {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .ingredient__title {
+    font-size: clamp(3rem, 15vw, 5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient__eyebrow,
+  .ingredient__rule,
+  .ingredient__title,
+  .ingredient__line,
+  .ingredient__meta {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

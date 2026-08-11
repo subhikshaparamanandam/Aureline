@@ -1,0 +1,98 @@
+.press {
+  padding: var(--space-xl) 0;
+  background: var(--bone);
+  border-top: 1px solid rgba(184, 147, 95, 0.2);
+  border-bottom: 1px solid rgba(184, 147, 95, 0.2);
+}
+
+.press__inner {
+  max-width: 780px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.press__eyebrow {
+  color: var(--text-muted);
+}
+
+.press__rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.25rem auto 2.5rem;
+}
+
+.press__quote-container {
+  position: relative;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.press__quote {
+  width: 100%;
+}
+
+.press__quote-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
+}
+
+.press__attribution {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.press__attribution cite {
+  font-style: normal;
+}
+
+/* Dots */
+.press__dots {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.press__dot {
+  width: 1.8rem;
+  height: 1px;
+  background: rgba(28, 26, 23, 0.2);
+  cursor: none;
+  border: none;
+  padding: 0;
+  transition: background var(--duration-sm) ease, width var(--duration-sm) ease;
+}
+
+@media (max-width: 768px) {
+  .press__dot {
+    cursor: pointer;
+  }
+}
+
+.press__dot.is-active {
+  background: var(--gold);
+  width: 2.8rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .press__quote-container {
+    min-height: 140px;
+  }
+
+  .press__quote-text {
+    font-size: 1.3rem;
+  }
+}

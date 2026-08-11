@@ -1,0 +1,193 @@
+.craft {
+  background: var(--ink);
+  color: var(--text-dark);
+  position: relative;
+  width: 100%;
+}
+
+@media (min-width: 1025px) {
+  .craft {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ---- Desktop Pinned ---- */
+.craft__pin {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.craft__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  align-items: center;
+  gap: 5rem;
+}
+
+/* Text Panel */
+.craft__text-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: 4rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.craft__eyebrow {
+  color: var(--gold);
+}
+
+.craft__rule {
+  width: 2.5rem;
+  height: 1px;
+  background: var(--gold);
+  margin: 1.2rem 0 1.8rem;
+}
+
+.craft__title {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--text-dark);
+}
+
+.craft__title em {
+  font-style: italic;
+  color: rgba(247, 243, 236, 0.6);
+}
+
+.craft__stages {
+  position: relative;
+  min-height: 120px;
+}
+
+.craft__stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.craft__stage-num {
+  color: var(--gold);
+}
+
+.craft__stage-body {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: rgba(247, 243, 236, 0.7);
+  max-width: 380px;
+}
+
+/* Indicators */
+.craft__indicators {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.craft__indicator {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: rgba(247, 243, 236, 0.25);
+  transition: background var(--duration-md) ease, width var(--duration-md) ease;
+}
+
+.craft__indicator.is-active {
+  background: var(--gold);
+  width: 3rem;
+}
+
+/* Image Panel */
+.craft__image-panel {
+  position: relative;
+  height: 70vh;
+  max-height: 620px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.craft__image-wrap {
+  overflow: hidden;
+}
+
+.craft__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Mobile */
+.craft__mobile {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .craft {
+    padding: 6rem 0;
+    min-height: auto;
+  }
+
+  .craft__pin {
+    display: none;
+  }
+
+  .craft__mobile {
+    display: block;
+  }
+
+  .craft__mobile-header {
+    margin-bottom: 3rem;
+  }
+
+  .craft__subtitle {
+    margin-top: 0.75rem;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: rgba(247, 243, 236, 0.55);
+  }
+
+  .craft__mobile-stage {
+    margin-bottom: 4rem;
+  }
+
+  .craft__mobile-image-wrap {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 1.5rem;
+    border-radius: 2px;
+  }
+
+  .craft__mobile-image-wrap .craft__image {
+    height: 100%;
+  }
+
+  .craft__mobile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .craft__stage-body--mobile {
+    max-width: 100%;
+  }
+
+  .craft__title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.6rem, 7vw, 2.5rem);
+  }
+}
+

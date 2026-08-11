@@ -1,0 +1,41 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  background: var(--bone);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 400ms var(--ease-refined);
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.preloader__logo {
+  animation: fadeInLogo 600ms var(--ease-out) both;
+}
+
+.preloader__line {
+  width: 6rem;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 500ms var(--ease-out);
+}
+
+@keyframes fadeInLogo {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

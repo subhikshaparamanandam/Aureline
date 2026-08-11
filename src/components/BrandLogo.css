@@ -1,0 +1,78 @@
+.brand-logo-container {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  height: var(--logo-height);
+}
+
+.brand-logo-img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* ---------------------------------------------
+   1. Light Monogram (Black 'A' on bone)
+   --------------------------------------------- */
+.brand-logo--light-monogram {
+  aspect-ratio: 1 / 1;
+}
+
+.brand-logo--light-monogram .brand-logo-img {
+  width: 408%;
+  left: -154%;
+  top: -5%;
+}
+
+/* ---------------------------------------------
+   2. Light Text (Black 'AURELINE' on bone)
+   --------------------------------------------- */
+.brand-logo--light-text {
+  aspect-ratio: 5.5 / 1;
+}
+
+.brand-logo--light-text .brand-logo-img {
+  width: 122%;
+  left: -11%;
+  top: -140%;
+}
+
+/* ---------------------------------------------
+   3. Light Full Logo (Monogram + Text + Tagline)
+   --------------------------------------------- */
+.brand-logo--light-full {
+  aspect-ratio: 1.5 / 1;
+}
+
+.brand-logo--light-full .brand-logo-img {
+  width: 100%;
+  left: 0;
+  top: 0;
+}
+
+/* ---------------------------------------------
+   4. Dark Monogram (Gold 'A' on black)
+   --------------------------------------------- */
+.brand-logo--dark-monogram {
+  aspect-ratio: 1 / 1;
+}
+
+.brand-logo--dark-monogram .brand-logo-img {
+  width: 700%;
+  left: -82%;
+  top: -342%;
+}
+
+/* ---------------------------------------------
+   5. Dark Text (Gold 'AURELINE' on black)
+   --------------------------------------------- */
+.brand-logo--dark-text {
+  aspect-ratio: 5.5 / 1;
+}
+
+.brand-logo--dark-text .brand-logo-img {
+  width: 210%;
+  left: -88%;
+  top: -580%;
+}

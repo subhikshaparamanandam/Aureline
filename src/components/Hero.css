@@ -1,0 +1,120 @@
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Image */
+.hero__image-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero__image,
+.hero__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  will-change: transform;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 19, 16, 0.05) 0%,
+    rgba(20, 19, 16, 0) 50%,
+    rgba(20, 19, 16, 0.45) 100%
+  );
+}
+
+/* Content */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 5rem;
+  width: 100%;
+}
+
+.hero__text {
+  max-width: 600px;
+}
+
+.hero__eyebrow {
+  display: block;
+  margin-bottom: 1.2rem;
+  color: rgba(247, 243, 236, 0.7);
+  letter-spacing: 0.2em;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 10vw, 9rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+  margin-bottom: 1.2rem;
+}
+
+.hero__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  font-style: italic;
+  color: rgba(247, 243, 236, 0.85);
+  letter-spacing: 0.02em;
+}
+
+/* Scroll Indicator */
+.hero__scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero__scroll-line {
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: rgba(247, 243, 236, 0.5);
+}
+
+.hero__scroll-text {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 236, 0.55);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero__image {
+    object-position: 60% center;
+  }
+
+  .hero__content {
+    padding-bottom: 4rem;
+  }
+
+  .hero__title {
+    font-size: clamp(3.5rem, 14vw, 5rem);
+  }
+
+  .hero__scroll-indicator {
+    display: none;
+  }
+}
+
+

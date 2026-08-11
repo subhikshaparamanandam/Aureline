@@ -1,0 +1,243 @@
+.newsletter {
+  padding: var(--space-2xl) 0;
+  background: var(--ink);
+  background-image: radial-gradient(circle at 75% 35%, rgba(184, 147, 95, 0.04) 0%, transparent 60%);
+  color: var(--text-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter__container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Marker */
+.newsletter__marker {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+}
+
+.newsletter__marker-sep {
+  color: rgba(184, 147, 95, 0.4);
+  font-size: 0.7rem;
+}
+
+/* Asymmetric Grid */
+.newsletter__grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 5rem;
+  align-items: flex-end;
+  position: relative;
+}
+
+/* Left Column */
+.newsletter__left {
+  position: relative;
+}
+
+.newsletter__eyebrow {
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(0.7rem, 1.1vw, 0.85rem);
+  letter-spacing: 0.22em;
+  opacity: 0;
+}
+
+.newsletter__title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 6.8vw, 6.8rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 0.95;
+  color: var(--bone);
+  letter-spacing: -0.01em;
+  margin: 0;
+  opacity: 0;
+}
+
+/* Right Column */
+.newsletter__right {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+/* Botanical SVG Silhouette Accent */
+.newsletter__botanical-accent {
+  position: absolute;
+  top: -4rem;
+  right: -1rem;
+  width: 220px;
+  height: 220px;
+  opacity: 0.08;
+  pointer-events: none;
+  color: var(--gold);
+}
+
+.newsletter__copy-block {
+  margin-bottom: 2.5rem;
+  opacity: 0;
+}
+
+.newsletter__tagline {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--bone);
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.01em;
+}
+
+.newsletter__subcopy {
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(247, 243, 236, 0.6);
+}
+
+/* Form */
+.newsletter__form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.newsletter__input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.newsletter__label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.newsletter__line-wrap {
+  position: relative;
+}
+
+.newsletter__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(247, 243, 236, 0.2);
+  outline: none;
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 300;
+  padding: 0.75rem 0;
+  letter-spacing: 0.04em;
+  transition: border-color 400ms ease;
+}
+
+.newsletter__input::placeholder {
+  color: rgba(247, 243, 236, 0.3);
+}
+
+.newsletter__input:focus {
+  border-bottom-color: var(--gold);
+}
+
+.newsletter__btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: color var(--duration-sm) ease;
+  align-self: flex-start;
+}
+
+.newsletter__btn:hover {
+  color: var(--bone);
+}
+
+.newsletter__btn-arrow {
+  display: inline-block;
+  transition: transform var(--duration-sm) var(--ease-out);
+}
+
+.newsletter__btn:hover .newsletter__btn-arrow {
+  transform: translateX(5px);
+}
+
+/* Success State */
+.newsletter__success {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(184, 147, 95, 0.4);
+}
+
+.newsletter__success-mark {
+  color: var(--gold);
+  font-size: 1.2rem;
+}
+
+.newsletter__success p {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: rgba(247, 243, 236, 0.85);
+  letter-spacing: 0.06em;
+}
+
+/* Tablet & Mobile Layout */
+@media (max-width: 1024px) {
+  .newsletter__grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .newsletter__botanical-accent {
+    display: none;
+  }
+
+  .newsletter__title {
+    font-size: clamp(3rem, 10vw, 5rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .newsletter {
+    padding: var(--space-xl) 0;
+  }
+
+  .newsletter__grid {
+    gap: 2.5rem;
+  }
+
+  .newsletter__title {
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newsletter__marker,
+  .newsletter__eyebrow,
+  .newsletter__title,
+  .newsletter__copy-block,
+  .newsletter__form {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

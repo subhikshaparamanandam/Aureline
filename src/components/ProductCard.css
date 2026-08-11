@@ -1,0 +1,116 @@
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  cursor: none;
+  outline: none;
+}
+
+.product-card:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 6px;
+}
+
+@media (max-width: 768px) {
+  .product-card {
+    cursor: pointer;
+  }
+}
+
+/* Offset every other card slightly on desktop */
+@media (min-width: 769px) {
+  .product-card--offset {
+    margin-top: 5rem;
+  }
+}
+
+/* Image */
+.product-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: #EDE9E1;
+}
+
+.product-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 750ms var(--ease-out);
+  will-change: transform;
+}
+
+.product-card__image.is-hovered {
+  transform: scale(1.015);
+}
+
+/* Info */
+.product-card__info {
+  padding: 0 0.25rem;
+}
+
+.product-card__number {
+  display: block;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.product-card__title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.product-card__name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  transition: color var(--duration-sm) ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.product-card:hover .product-card__name {
+  color: var(--gold);
+}
+
+.product-card__arrow {
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity var(--duration-sm) ease, transform var(--duration-sm) ease;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+}
+
+.product-card:hover .product-card__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.product-card__price {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  transition: color var(--duration-sm) ease;
+}
+
+.product-card:hover .product-card__price {
+  color: var(--text-light);
+}
+
+.product-card__notes {
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}

@@ -1,0 +1,48 @@
+.collection {
+  padding: var(--space-2xl) 0;
+  background: var(--bone);
+}
+
+.collection__header {
+  margin-bottom: 5rem;
+  max-width: 500px;
+}
+
+.collection__title {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.collection__title em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* Grid — editorial asymmetric layout */
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem 3rem;
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+  .collection__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .collection {
+    padding: var(--space-xl) 0;
+  }
+  .collection__header {
+    margin-bottom: 3rem;
+  }
+  .collection__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1rem;
+  }
+}
